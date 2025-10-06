@@ -1,0 +1,3 @@
+C:\Users\nicol\OneDrive\Documentos\SharpDevelop Projects\Practica 1\Practica 3\obj\Debug\Practica 3.csprojResolveAssemblyReference.cache
+C:\Users\nicol\OneDrive\Documentos\SharpDevelop Projects\Practica 1\Practica 3\obj\Debug\Practica 1.exe
+C:\Users\nicol\OneDrive\Documentos\SharpDevelop Projects\Practica 1\Practica 3\obj\Debug\Practica 1.pdb
