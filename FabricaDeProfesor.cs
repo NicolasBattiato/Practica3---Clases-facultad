@@ -13,24 +13,20 @@ namespace Practica_3
 	/// <summary>
 	/// Description of FabricaDeProfesor.
 	/// </summary>
-	public class FabricaDeProfesor
+	public class FabricaDeProfesor: IFabricaDeComparables
 	{
 		
 		private GeneradorDeDatosAleatorios generador = new GeneradorDeDatosAleatorios();
 		private LectorDeDatos lector = new LectorDeDatos();
 		
-		public Profesor crearAleatorio(){
+		public override IComparable crearAleatorio(){
 			
-			return new Profesor(generador.StringAleatorio(10), generador.NumeroAleatorio(100));
+			return new Profesor(generador.StringAleatorio(10), generador.NumeroAleatorio(9999999), generador.NumeroAleatorio(50));
 		}
 		
-		public Profesor crearPorTeclado(){
+		public override IComparable crearPorTeclado(){
 			
-			Console.WriteLine("Ingrese el nombre del profesor: ");
-			string nombre = lector.stringPorTeclado();
-			Console.WriteLine("Ingrese la antiguedad del profesor: ");
-			int antiguedad = lector.numeroPorTeclado();
-			return new Profesor(nombre, antiguedad);
+			return new Profesor(lector.stringPorTeclado(), lector.numeroPorTeclado(), lector.numeroPorTeclado());
 		}
 		
 		public FabricaDeProfesor()

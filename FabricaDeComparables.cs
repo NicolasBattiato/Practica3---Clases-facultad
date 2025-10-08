@@ -15,53 +15,37 @@ namespace Practica_3
 	/// </summary>
 	public abstract class FabricaDeComparables
 	{
+		protected GeneradorDeDatosAleatorios generador = new GeneradorDeDatosAleatorios();
+		protected LectorDeDatos lector = new LectorDeDatos();
+		
 		public static IComparable crearAleatoriamente(int opcion){
 			
-			GeneradorDeDatosAleatorios generador = new GeneradorDeDatosAleatorios();
+			FabricaDeComparables fabrica = null;
 			
-			switch(opcion){
-				
-				case 1:
+			switch(opcion)
+			{
+				case 1: fabrica = new FabricaDeNumeros(); break;
+				case 2: fabrica = new FabricaDeAlumnos(); break;
+				case 3: fabrica = new FabricaDeProfesor(); break;
 					
-					return new Numero(generador.NumeroAleatorio(100));
-				
-				case 2:
-					
-					return new Alumno(generador.StringAleatorio(10), generador.NumeroAleatorio(100));
-					
-				default:
-					 
-					throw new ArgumentException("Opcion no Valida");
 			}
+			return fabrica.crearAleatorio();
 		}
 		
 		public static IComparable crearPorTeclado(int opcion){
 			
-			LectorDeDatos lector = new LectorDeDatos();
-			
+			FabricaDeComparables fabrica = null;
 			switch(opcion){
 					
-				case 1:
-					
-					return new Numero(lector.numeroPorTeclado());
-				
-				case 2: 
-					
-					Console.WriteLine("Ingrese el nombre del alumno: ");
-					string nombre = lector.stringPorTeclado();
-					Console.WriteLine("Ingrese la nota del alumno:  ");
-					int nota = lector.numeroPorTeclado();
-					return new Alumno(nombre, nota);
-				
-				default:
-					
-					throw new ArgumentException("Opcion no Valida");
-					
+				case 1: fabrica = new FabricaDeNumeros(); break;
+                case 2: fabrica = new FabricaDeAlumnos(); break;
+                case 3: fabrica = new FabricaDeProfesor(); break;
 			}
+			return fabrica.crearPorTeclado();
 		}
+		public abstract IComparable crearAleatorio();
+        public abstract IComparable crearPorTeclado();
 		
-		public FabricaDeComparables()
-		{
-		}
+		
 	}
 }

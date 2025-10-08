@@ -152,9 +152,7 @@ namespace Practica_3
 		public static void llenar(IColeccionable c, int opcion){
 			
 			for (int i = 0; i < 20; i++){
-				FabricaDeComparables fabrica = new FabricaDeComparables();
-				IComparable comparable = fabrica.crearAleatoriamente();
-				c.agregar(comparable);
+				c.agregar(FabricaDeComparables.crearAleatoriamente(opcion));
 			}
 			
 		}
@@ -169,9 +167,9 @@ namespace Practica_3
 			//Console.WriteLine("Ingrese un numero: ");
 			//int numero_ingresado = int.Parse(Console.ReadLine());
 			//Numero numero = new Numero(numero_ingresado);
-			FabricaDeAlumnos fabrica = new FabricaDeAlumnos();
 			
-			IComparable comparable = fabrica.crearPorTeclado(opcion);
+			
+			IComparable comparable = FabricaDeComparables.crearPorTeclado(opcion);
 			
             if (c.contiene(comparable)) {
                 Console.WriteLine("El elemento leído está en la colección");

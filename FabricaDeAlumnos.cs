@@ -20,17 +20,13 @@ namespace Practica_3
 		
 		public override IComparable crearAleatorio(){
 			
-			return new Alumno(generador.StringAleatorio(10), generador.NumeroAleatorio(100));
+			return new Alumno(generador.StringAleatorio(10), generador.NumeroAleatorio(100000000), generador.NumeroAleatorio(999999), generador.NumeroAleatorio(10) );
 			
 		}
 		
 		public override IComparable crearPorTeclado(){
 			
-			Console.WriteLine("Ingrese el nombre del alumno: ");
-	        string nombre = lector.stringPorTeclado();
-	        Console.WriteLine("Ingrese la nota del alumno: ");
-	        int nota = lector.numeroPorTeclado();
-	        return new Alumno(nombre, nota);
+			return new Alumno(lector.stringPorTeclado(), lector.numeroPorTeclado(), lector.numeroPorTeclado(), lector.numeroPorTeclado());
 		}
 		
 		public FabricaDeAlumnos()
