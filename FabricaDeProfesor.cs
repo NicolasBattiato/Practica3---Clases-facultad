@@ -13,11 +13,8 @@ namespace Practica_3
 	/// <summary>
 	/// Description of FabricaDeProfesor.
 	/// </summary>
-	public class FabricaDeProfesor: IFabricaDeComparables
+	public class FabricaDeProfesor: FabricaDeComparables
 	{
-		
-		private GeneradorDeDatosAleatorios generador = new GeneradorDeDatosAleatorios();
-		private LectorDeDatos lector = new LectorDeDatos();
 		
 		public override IComparable crearAleatorio(){
 			

@@ -19,7 +19,6 @@ namespace Practica_3
 	{
 		//List<string> conjunto = new List<string>();
 		List<IComparable> conjunto;
-		private int indice;
 		
 		public Iterador crearIterador(){
 			
